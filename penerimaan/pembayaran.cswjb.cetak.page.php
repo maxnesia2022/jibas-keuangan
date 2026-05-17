@@ -1,0 +1,64 @@
+<?php
+ ?>
+<?php
+require_once('../include/sessioninfo.php');
+require_once('../include/sessionchecker.php');
+require_once('../library/common.func.php');
+require_once('../include/config.php');
+require_once('../include/db.onfunc.php');
+require_once('../include/errorhandler.php');
+require_once('../include/getheader2.php');
+
+$db = new Db();
+$db->TryOpenExit();
+
+$departemen = $_REQUEST["departemen"];
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Penerimaan Iuran Wajib Calon Siswa</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="../style/style.css">
+    <script language="javascript" src="../script/jquery-3.7.1.min.js"></script>
+    <script type="application/javascript">
+        $(document).ready(function ()
+        {
+            var userContent = window.opener.getPageContent("user");
+            $("#dvUser").html(userContent);
+            $("#dvUser .hide-in-report").remove();
+
+            var paymentContent = window.opener.getPageContent("payment");
+            $("#dvPayment").html(paymentContent);
+            $("#dvPayment .hide-in-report").remove();
+
+            window.print();
+        });
+    </script>
+</head>
+
+<body>
+<table border="0" cellpadding="10" cellpadding="5" width="780" align="left">
+<tr>
+    <td align="left" valign="top">
+
+<?php
+        if ($departemen == "ALL")
+            getHeader2($db, 'yayasan');
+        else
+            getHeader2($db, $departemen);
+        ?>
+
+        <center><font size="4"><strong>IURAN WAJIB CALON SISWA</strong></font><br /> </center><br /><br />
+    </td>
+</tr>
+<tr>
+    <td align="left" valign="top">
+        <div id="dvUser"></div><br>
+        <div id="dvPayment"></div>
+    </td>
+</tr>
+</table>
+
+</body>
+</html>

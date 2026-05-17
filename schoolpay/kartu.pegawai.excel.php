@@ -1,0 +1,40 @@
+<?php
+ ?>
+<?php
+require_once('../include/sessionchecker.php');
+require_once('../include/sessioninfo.php');
+require_once('../library/common.func.php');
+require_once('../include/config.php');
+require_once('../library/rupiah.php');
+require_once('../include/getheader2.php');
+require_once('../include/db.onfunc.php');
+require_once('../library/departemen.php');
+require_once('../include/errorhandler.php');
+require_once('common.func.php');
+require_once('kartu.pegawai.func.php');
+
+
+header('Content-Type: application/vnd.ms-excel'); //IE and Opera
+header('Content-Type: application/x-msexcel'); // Other browsers
+header('Content-Disposition: attachment; filename=Kartu_Pegawai.xls');
+header('Expires: 0');
+header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Kartu Pembayaran Pegawai</title>
+</head>
+
+<body>
+<center><font size="4"><strong>KARTU PEMBAYARAN PEGAWAI</strong></font><br /> </center><br /><br />`
+<br />
+
+<?php
+ShowKartuPegawai(false);
+?>
+
+</body>
+</html>
